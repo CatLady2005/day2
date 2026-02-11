@@ -1,0 +1,272 @@
+Great. I have enough information to generate your Product Requirements Document (PRD).
+
+---
+
+# 📄 PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+## 1. Product Overview
+
+**Product Name (Working Title):** Trip Fuel Splitter
+**Product Type:** Web-based utility tool
+**Platform:** Responsive Website (Mobile + Desktop)
+
+### Purpose
+
+Trip Fuel Splitter is a lightweight web tool that calculates and fairly splits trip fuel costs among passengers. Users input trip parameters (distance, mileage, fuel price, number of people), and the system generates:
+
+* Total fuel cost
+* Equal per-person split
+* A formatted, copyable summary for sharing via WhatsApp, text, or group chat
+
+The product is focused on simplicity, speed, and shareability.
+
+---
+
+## 2. Problem Statement
+
+When friends, students, or groups travel together:
+
+* Calculating fuel cost manually is inconvenient
+* Splitting costs fairly causes confusion
+* There is friction in explaining how the total was calculated
+* WhatsApp groups require a clean summary format
+
+Existing solutions (like Splitwise) are overkill for simple fuel splits.
+
+There is a need for a fast, no-login, no-friction trip fuel calculator that generates a shareable breakdown instantly.
+
+---
+
+## 3. Target Users
+
+### Primary Users
+
+1. College Students
+2. Friends on weekend trips
+3. Office colleagues carpooling
+4. Budget-conscious travelers
+
+### User Characteristics
+
+* Mobile-first users
+* WhatsApp-heavy communicators
+* Prefer simple, clean UI
+* Want transparency in cost breakdown
+* Do not want to sign up
+
+---
+
+## 4. Product Goals
+
+### Primary Goal
+
+Allow users to calculate and share fuel cost splits in under 30 seconds.
+
+### Secondary Goals
+
+* Provide clarity and fairness
+* Enable 1-click copy summary
+* Be visually clean and modern
+* Be extremely lightweight and fast
+
+---
+
+## 5. Core Features (MVP)
+
+### 5.1 Trip Input Fields
+
+Users must be able to input:
+
+* Distance (km)
+* Mileage (km/l)
+* Fuel Price (₹ per litre)
+* Number of People
+* Optional: Include Vehicle Owner toggle
+
+All inputs are user-editable.
+
+---
+
+### 5.2 Cost Calculation Logic
+
+System calculates:
+
+Fuel Needed = Distance ÷ Mileage
+Total Fuel Cost = Fuel Needed × Fuel Price
+Each Person Pays = Total Cost ÷ Number of People
+
+If “Include Owner” is enabled → Owner included in split
+If disabled → Owner excluded from split
+
+Optional: Rounding rule (₹1 / ₹10 / No rounding)
+
+---
+
+### 5.3 Results Display Section
+
+Must show:
+
+* Total Fuel Cost
+* Per Person Cost (highlighted prominently)
+* Input summary
+* Splitting condition (owner included or excluded)
+
+Example Display:
+
+Total Fuel Cost: ₹315
+Each Person Pays: ₹105
+
+Distance: 120 km
+Mileage: 40 km/l
+Fuel Price: ₹105/l
+People: 3
+
+---
+
+### 5.4 Shareable Copy Block (Critical Feature)
+
+The system must generate a formatted, copyable text block.
+
+Format:
+
+```
+TRIP COST SPLIT
+---------------
+Total Cost: ₹322.2
+Distance: 120 km
+Mileage: 40 km/l
+Fuel Price: ₹107.4/l
+People: 3
+
+SPLIT:
+Each person pays: ₹107
+(3 people paying including owner)
+```
+
+User must be able to:
+
+* Click "Copy Summary"
+* Instantly copy the formatted block
+* Paste directly into WhatsApp or SMS
+
+This is a core differentiator.
+
+---
+
+## 6. User Flow
+
+1. User lands on website
+2. Enters trip details
+3. Adjusts owner inclusion if needed
+4. Clicks “Calculate Split”
+5. Views total + per-person cost
+6. Clicks “Copy Summary”
+7. Pastes in WhatsApp group
+
+Target total time: < 30 seconds
+
+---
+
+## 7. UI/UX Requirements
+
+### Design Principles
+
+* Minimalist
+* Monospace + clean typography
+* Cream background
+* Ink/dark gray text
+* Prominent blue action button
+* Large bold per-person amount
+
+### Layout Structure
+
+Left:
+
+* How it works (3 steps)
+
+Right:
+
+* Trip Details Card
+* Configuration Section
+* Calculate Button
+* Results Section
+* Copy Summary Button
+
+Mobile:
+
+* Single column stacked layout
+* CTA button full width
+
+---
+
+## 8. Functional Requirements
+
+| ID | Requirement                            |
+| -- | -------------------------------------- |
+| F1 | Accept numeric input only              |
+| F2 | Validate positive values only          |
+| F3 | Handle decimal fuel prices             |
+| F4 | Prevent division by zero               |
+| F5 | Generate formatted summary dynamically |
+| F6 | Copy to clipboard functionality        |
+| F7 | Allow reset                            |
+
+---
+
+## 9. Non-Functional Requirements
+
+* Fast load time (<1s)
+* Fully responsive
+* No login required
+* Works on all modern browsers
+* Lightweight (<200KB ideal)
+* No backend required (client-side logic only)
+
+---
+
+## 10. Edge Cases
+
+* Mileage = 0 → Show error
+* People = 0 → Show error
+* Negative values → Block input
+* Extremely large numbers → Handle safely
+
+---
+
+## 11. Future Enhancements (Phase 2)
+
+* Multi-stop trip calculation
+* Add toll cost
+* Add food expenses
+* Save trip history
+* Dark mode
+* Currency selector
+* Custom rounding options
+* Share via direct WhatsApp deep link
+
+---
+
+## 12. Success Metrics
+
+* Time to calculation < 30 sec
+* Copy summary usage rate > 60%
+* High mobile usage (>70%)
+* Low bounce rate
+
+---
+
+## 13. Positioning
+
+This is not a finance app.
+It is a fast, frictionless micro-tool.
+
+Tagline example:
+“Split fuel fairly. Instantly.”
+
+---
+
+## 14. Summary
+
+Trip Fuel Splitter is a simple, share-first web calculator that eliminates confusion in trip fuel cost splitting. It prioritizes speed, clarity, and social sharing over complexity.
+
+It is lightweight, intuitive, and optimized for group communication platforms like WhatsApp.
